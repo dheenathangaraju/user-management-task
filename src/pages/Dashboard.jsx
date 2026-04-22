@@ -4,6 +4,8 @@ import React, { useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import './dashboard.css';
 import Navbar from '../components/Navbar';
+import EyeColorChart from './pieChart';
+import UserAgeChart from './barChart';
 
 function Dashboard() {
 
@@ -60,7 +62,14 @@ function Dashboard() {
                         </div>
                     </div>
                 </div>
+                <div className='flex'>
+                    <EyeColorChart />
+                    <UserAgeChart />
+                </div>
+
             </div>
+
+
 
 
             {/* <Outlet /> */}
