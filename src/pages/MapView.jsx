@@ -1,6 +1,6 @@
 import React from "react";
 const MapView = ({ latitude, longitude }) => {
-    
+
     return (
         <iframe
             width="500"

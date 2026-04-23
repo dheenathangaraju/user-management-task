@@ -1,77 +1,67 @@
-import { Navigate, useNavigate } from 'react-router-dom';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
-import { Outlet } from 'react-router-dom';
 
 function Navbar() {
     const navigate = useNavigate();
     const [open, setOpen] = useState(false);
-    const handleClickOpen = () => {
-        setOpen(true);
-    };
 
-    const handleClose = () => {
-        setOpen(false);
-    };
     const handleLogout = () => {
         localStorage.removeItem('auth');
         navigate('/login');
-    }
+    };
 
-    const handleUserList = () => {
-        navigate('/users');
-    }
     return (
-        <div>
-
-            <Dialog
-                open={open}
-                onClose={handleClose}
-                aria-labelledby="alert-dialog-title"
-                aria-describedby="alert-dialog-description"
-                role="alertdialog"
-            >
-                <DialogTitle id="alert-dialog-title">
-                    {"Confirm Logout"}
-                </DialogTitle>
+        <>
+            
+            <Dialog open={open} onClose={() => setOpen(false)}>
+                <DialogTitle>Confirm Logout</DialogTitle>
                 <DialogContent>
-                    <DialogContentText id="alert-dialog-description">
-                        Are you sure want to Logout ?
+                    <DialogContentText>
+                        Are you sure you want to logout?
                     </DialogContentText>
                 </DialogContent>
-
                 <DialogActions>
-                    <Button onClick={handleClose} autoFocus>
-                        Cancel
+                    <Button onClick={() => setOpen(false)}>Cancel</Button>
+                    <Button onClick={() => { handleLogout(); setOpen(false); }}>
+                        Logout
                     </Button>
-                    <Button onClick={() => { handleLogout(); handleClose() }}>Ok</Button>
                 </DialogActions>
             </Dialog>
 
-            <nav className="bg-[#66615b] text-white shadow-md fixed top-0 w-full z-[10]">
-                <div >
-                    <div className="flex justify-between h-20 px-10">
+            
+            <nav className="bg-white shadow-md fixed top-0 w-full z-50">
+                <div className="max-w-7xl mx-auto px-6 flex justify-between items-center h-16">
 
-                        <div className="flex-shrink-0 flex justify-start  items-center ">
-                            <span className="text-2xl font-bold text-black-600 ">UserName</span>
-                        </div>
+                    <h1 className="text-xl font-bold text-blue-600">
+                        User Dashboard
+                    </h1>
 
-                        <div className="md:flex space-x-8 ">
-                            <button className="font-bold text-2xl" onClick={handleUserList}>User List</button>
-                            <button className="font-bold text-2xl" onClick={handleClickOpen}>Logout</button>
-                        </div>
+                    <div className="flex gap-6 items-center">
+                        <button
+                            className="text-gray-700 hover:text-blue-600 font-medium"
+                            onClick={() => navigate('/users')}
+                        >
+                            User List
+                        </button>
 
+                        <button
+                            className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition"
+                            onClick={() => setOpen(true)}
+                        >
+                            Logout
+                        </button>
                     </div>
+
                 </div>
             </nav>
-        </div>
-
-
-    )
+        </>
+    );
 }
+
 export default Navbar;

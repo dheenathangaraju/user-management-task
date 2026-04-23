@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-// import { deleteUser } from "../services/api";
 import Dialog from '@mui/material/Dialog';
 import { useState } from "react";
 import DialogActions from '@mui/material/DialogActions';
@@ -8,106 +7,92 @@ import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import Button from '@mui/material/Button';
 import { useDispatch } from "react-redux";
-import { deleteUserAsync , fetchUsers} from "../redux/slices/userSlice";
-
+import { deleteUserAsync, fetchUsers } from "../redux/slices/userSlice";
 
 const UserCard = ({ user }) => {
     const [open, setOpen] = useState(false);
-
-    const handleClickOpen = () => {
-        setOpen(true);
-    };
-
-    const handleClose = () => {
-        setOpen(false);
-    };
-
     const navigate = useNavigate();
-
-    const cardStyle = {
-        border: '1px solid #161111',
-        borderRadius: '8px',
-        padding: '16px',
-        width: '250px',
-        textAlign: 'center',
-        boxShadow: '0 2px 5px rgba(0,0,0,0.1)'
-    };
-
-    const imageStyle = {
-        width: '100px',
-        height: '100px',
-        borderRadius: '50%',
-        objectFit: 'cover'
-    };
-
-    const buttonGroupStyle = {
-        display: 'flex',
-        justifyContent: 'space-around',
-        marginTop: '10px'
-    };
-     const dispatch = useDispatch();
+    const dispatch = useDispatch();
 
     const handleDelete = (id) => {
-        // await deleteUser(id);
-        // fetchUsers();
-       
         dispatch(deleteUserAsync(id));
         dispatch(fetchUsers());
-
         navigate("/Users");
     };
 
-    function handleView() {
-        navigate(`/UserDetails/${user.id}`);
-    }
-
-    function handleEdit() {
-        navigate(`/EditUser/${user.id}`);
-    }
-
-
-
     return (
-        <div style={cardStyle}>
-            <div>
-                <Dialog
-                    open={open}
-                    onClose={handleClose}
-                    aria-labelledby="alert-dialog-title"
-                    aria-describedby="alert-dialog-description"
-                    role="alertdialog"
-                >
-                    <DialogTitle id="alert-dialog-title">
-                        {"Confirm Delete"}
-                    </DialogTitle>
-                    <DialogContent>
-                        <DialogContentText id="alert-dialog-description">
-                           Are you sure you want to delete the user ?
-                        </DialogContentText>
-                    </DialogContent>
-                    <DialogActions>
-                        <Button onClick={handleClose} autoFocus>
-                            Cancel
-                        </Button>
-                        <Button onClick={() =>{ handleDelete(user.id); handleClose()}}>Delete</Button>
-                    </DialogActions>
+        <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
 
-                </Dialog>
+            <Dialog open={open} onClose={() => setOpen(false)}>
+                <DialogTitle>Confirm Delete</DialogTitle>
+                <DialogContent>
+                    <DialogContentText>
+                        Are you sure you want to delete this user?
+                    </DialogContentText>
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={() => setOpen(false)}>Cancel</Button>
+                    <Button onClick={() => { handleDelete(user.id); setOpen(false); }} color="error">
+                        Delete
+                    </Button>
+                </DialogActions>
+            </Dialog>
+
+            <div className="w-full h-52 bg-gray-100 flex items-center justify-center overflow-hidden">
+                <img
+                    src="https://img.freepik.com/premium-photo/happy-man-ai-generated-portrait-user-profile_1119669-1.jpg?w=2000"
+                    alt="user"
+                    className="h-full w-full object-cover object-center"
+                />
+            </div>
+
+            <div className="p-4 text-center space-y-2">
+                <h2 className="text-lg font-semibold text-gray-800">
+                    {user.name}
+                </h2>
+
+                <p className="text-sm text-gray-500">{user.email}</p>
+
+                <div className="flex justify-center gap-4 text-sm text-gray-600">
+                    <span>Age: {user.age}</span>
+                    <span>•</span>
+                    <span>{user.company}</span>
+                </div>
 
 
-                <img src={'https://img.freepik.com/premium-photo/happy-man-ai-generated-portrait-user-profile_1119669-1.jpg?w=2000'} width="230" />
-                <h3>Name: {user.name}</h3>
-                <p>Email: {user.email}</p>
-                <p>Age: {user.age}</p>
-                <p>Company: {user.company}</p>
-                {/* <p>Active: {user.isActive.toString()}</p>
-                    <p>FavoriteFruit: {user.favoriteFruit}</p> */}
+                <div>
+                    <span
+                        className={`px-3 py-1 rounded-full text-xs font-medium
+                        ${user.isActive
+                                ? "bg-green-100 text-green-700"
+                                : "bg-red-100 text-red-600"}`}
+                    >
+                        {user.isActive ? "Active" : "Inactive"}
+                    </span>
+                </div>
 
-                <button onClick={handleView}>View</button>
-                <button onClick={handleEdit}>Edit</button>
-                <button onClick={handleClickOpen}>Delete</button>
-                {/* <button onClick={() => handleDelete(user.id) }>Delete</button> */}
+                <div className="flex justify-between gap-2 pt-3">
+                    <button
+                        onClick={() => navigate(`/UserDetails/${user.id}`)}
+                        className="flex-1 bg-green-500 text-white py-2 rounded-lg text-sm hover:bg-blue-600 transition"
+                    >
+                        View
+                    </button>
 
+                    <button
+                        onClick={() => navigate(`/EditUser/${user.id}`)}
+                        className="flex-1 bg-green-400 text-white py-2 rounded-lg text-sm hover:bg-yellow-500 transition"
+                    >
+                        Edit
+                    </button>
+
+                    <button
+                        onClick={() => setOpen(true)}
+                        className="flex-1 bg-red-500 text-white py-2 rounded-lg text-sm hover:bg-red-600 transition"
+                    >
+                        Delete
+                    </button>
+                </div>
             </div>
         </div>
     );
